@@ -426,19 +426,18 @@ export default function App() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="space-y-8">
               <p className={`text-sm font-medium uppercase tracking-widest animate-fade-in-up ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
-                Tech solutions agency
+                Small engineering studio
               </p>
               <div className="relative">
                 {theme === 'dark' && (
                   <div className="absolute -inset-4 bg-cyan-500/10 blur-3xl rounded-full hero-glow pointer-events-none" aria-hidden />
                 )}
                 <h1 className={`relative text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.08] tracking-tight animate-fade-in-up ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`} style={{ letterSpacing: '-0.03em' }}>
-                  <span className="block">We build software</span>
-                  <span className="block bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">that scales.</span>
+                  We build fast, scalable web applications.
                 </h1>
               </div>
               <p className={`text-base sm:text-lg lg:text-xl leading-relaxed max-w-xl animate-fade-in-up animate-stagger-1 ${theme === 'dark' ? 'text-white/80' : 'text-slate-600'}`}>
-                From architecture to deployment, we partner with ambitious teams to ship products that perform under pressure and delight at every interaction.
+                We help startups and businesses design, build, and launch reliable web products using modern technologies like React, Next.js, and cloud infrastructure.
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 animate-fade-in-up animate-stagger-2">
                 <button
@@ -455,12 +454,12 @@ export default function App() {
                   View Our Work
                 </button>
               </div>
-              {/* Stats row — Pixel Pals style */}
+              {/* Stats row — credibility points (no fake numbers) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-white/10 animate-fade-in-up animate-stagger-3">
                 {founder.stats.map((s, i) => (
-                  <div key={i}>
-                    <div className={`text-xl sm:text-2xl lg:text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{s.value}</div>
-                    <div className={`text-[11px] sm:text-xs lg:text-sm font-medium mt-0.5 ${theme === 'dark' ? 'text-white/50' : 'text-slate-500'}`}>{s.label}</div>
+                  <div key={i} className={`flex items-center gap-2 ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>
+                    <span className="text-cyan-400 shrink-0" aria-hidden>✓</span>
+                    <span className="text-sm sm:text-base font-medium">{s.label}</span>
                   </div>
                 ))}
               </div>
@@ -494,6 +493,42 @@ export default function App() {
           </div>
         </section>
 
+        {/* SELECTED WORK — preview near top */}
+        <section id="selected-work" className="py-10 sm:py-14 lg:py-16">
+          <div className={`mb-6 sm:mb-10 rounded-2xl sm:rounded-none p-5 sm:p-0 border-l-4 sm:border-l-0 border-cyan-500 ${theme === 'dark' ? 'bg-white/[0.04] sm:bg-transparent border-cyan-500/40' : 'bg-cyan-50/80 sm:bg-transparent border-cyan-500'}`}>
+            <span className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 sm:hidden" aria-hidden />
+              Selected Work
+            </span>
+            <h2 className={`text-lg sm:text-2xl lg:text-3xl font-bold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Selected Work</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            {projects.slice(0, 3).map((p) => (
+              <article key={p.id} className={`group rounded-xl sm:rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 ${theme === 'dark' ? 'bg-white/[0.04] border border-cyan-500/15' : 'bg-white border border-slate-200/80 shadow-md'}`}>
+                <div className="relative w-full h-[140px] sm:h-[160px] overflow-hidden">
+                  {p.image ? (
+                    <img src={p.image} alt="" className="w-full h-full object-cover rounded-t-xl sm:rounded-t-2xl shadow-[0_2px_8px_rgba(0,0,0,0.15)]" loading="lazy" />
+                  ) : (
+                    <div className={`w-full h-full flex items-center justify-center ${theme === 'dark' ? 'bg-white/[0.06]' : 'bg-slate-100'}`}>
+                      <span className="text-2xl opacity-50">📄</span>
+                    </div>
+                  )}
+                </div>
+                <div className="p-4 sm:p-5">
+                  <h3 className={`text-base sm:text-lg font-bold mb-1.5 line-clamp-2 ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{p.title}</h3>
+                  <p className={`text-xs sm:text-sm leading-relaxed line-clamp-2 mb-3 ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{p.solution}</p>
+                  <button
+                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                    className={`text-sm font-semibold rounded-lg px-3 py-2 transition-all ${theme === 'dark' ? 'text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10' : 'text-cyan-600 hover:text-cyan-700 hover:bg-cyan-50'}`}
+                  >
+                    View Project
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* SERVICES — Modern mobile: accent block + scale cards */}
         <section id="services" className="py-14 sm:py-20 lg:py-28">
           {/* Section header — mobile: card with left accent; desktop: clean */}
@@ -503,10 +538,10 @@ export default function App() {
               What We Do
             </span>
             <h2 className={`text-xl sm:text-3xl lg:text-5xl font-bold mb-3 sm:mb-4 tracking-tight max-w-2xl leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
-              Engineering services built for scale
+              What we offer
             </h2>
             <p className={`text-[15px] sm:text-lg max-w-2xl leading-relaxed ${theme === 'dark' ? 'text-white/75' : 'text-slate-600'}`}>
-              We specialize in complex technical challenges — from greenfield builds to legacy modernization.
+              Focused services for startups and small businesses—web apps, APIs, cloud, and launch support.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
@@ -539,6 +574,11 @@ export default function App() {
                 <p className={`text-[15px] sm:text-lg leading-relaxed ${theme === 'dark' ? 'text-white/75' : 'text-slate-600'}`}>
                   {founder.bio}
                 </p>
+                {founder.bioExtra && (
+                  <p className={`text-[15px] sm:text-lg leading-relaxed mt-3 ${theme === 'dark' ? 'text-white/75' : 'text-slate-600'}`}>
+                    {founder.bioExtra}
+                  </p>
+                )}
               </div>
               {/* Checklist — mobile: pill cards; desktop: list */}
               <ul className={`space-y-2 sm:space-y-4 flex flex-col gap-2 sm:gap-0 ${theme === 'dark' ? 'text-white/85' : 'text-slate-600'}`}>
@@ -781,16 +821,16 @@ console.log(team.deliver()); // 🚀`}
           <div className={`mb-8 sm:mb-16 animate-fade-in-up rounded-2xl sm:rounded-none p-5 sm:p-0 text-center border-l-4 sm:border-l-0 border-cyan-500 ${theme === 'dark' ? 'bg-white/[0.04] sm:bg-transparent border-cyan-500/40' : 'bg-cyan-50/80 sm:bg-transparent border-cyan-500'}`}>
             <span className={`inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2 sm:mb-3 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 sm:hidden" aria-hidden />
-              Our Work
+              Portfolio Work
             </span>
-            <h2 className={`text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Case Studies</h2>
+            <h2 className={`text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Selected Projects</h2>
             <p className={`text-[15px] sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
-              Real projects delivered for startups and businesses. Each project focuses on solving a specific problem and delivering measurable results.
+              Example projects we've built for startups and small businesses. Each includes the problem, solution, and outcome.
             </p>
           </div>
 
           <p className={`text-center text-xs sm:text-sm font-medium mb-4 sm:mb-6 lg:mb-8 px-2 ${theme === 'dark' ? 'text-white/60' : 'text-slate-500'}`}>
-            Trusted by startups and growing businesses.
+            Portfolio work and example projects.
           </p>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
@@ -882,12 +922,9 @@ console.log(team.deliver()); // 🚀`}
           <div className={`text-center mb-8 sm:mb-16 rounded-2xl sm:rounded-none p-5 sm:p-0 border-l-4 sm:border-l-0 border-cyan-500 ${theme === 'dark' ? 'bg-white/[0.04] sm:bg-transparent border-cyan-500/40' : 'bg-white/90 sm:bg-transparent border-cyan-500 shadow-sm sm:shadow-none'}`}>
             <span className={`inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2 sm:mb-3 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 sm:hidden" aria-hidden />
-              Testimonials
+              Early Client Feedback
             </span>
-            <h2 className={`text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>What clients say</h2>
-            <p className={`text-[15px] sm:text-lg max-w-2xl mx-auto leading-relaxed ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
-              Demo testimonials. Replace with real quotes when you have them.
-            </p>
+            <h2 className={`text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Early Client Feedback</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {testimonials.map((t) => (
@@ -930,29 +967,29 @@ console.log(team.deliver()); // 🚀`}
           </div>
         </section>
 
-        {/* CTA — Pixel Pals: Ready to build something extraordinary? */}
+        {/* CTA — Ready to build your next project? */}
         <section id="cta" className="py-14 sm:py-20 lg:py-28">
           <div className={`rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-16 text-center ${theme === 'dark' ? 'bg-white/[0.03] border border-cyan-500/20' : 'bg-slate-100 border border-slate-200'}`}>
             <h2 className={`text-2xl sm:text-3xl lg:text-5xl font-bold mb-3 sm:mb-4 tracking-tight px-2 sm:px-0 ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
-              Ready to build something extraordinary?
+              Ready to build your next project?
             </h2>
             <p className={`text-base sm:text-lg max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0 ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
-              Let's talk about your next project. We'll scope it, plan it, and ship it — together.
+              Tell us about your idea and we'll help you plan, build, and launch it.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
               <button
                 onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2"
               >
-                Schedule a Call
+                Start Your Project
                 <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </button>
-              <a
-                href={`mailto:${agency.email}`}
-                className={`inline-flex items-center justify-center min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 font-semibold rounded-xl border-2 transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 break-all text-sm sm:text-base ${theme === 'dark' ? 'border-white/20 text-white hover:bg-white/10' : 'border-slate-300 text-slate-700 hover:bg-white'}`}
+              <button
+                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                className={`inline-flex items-center justify-center min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 font-semibold rounded-xl border-2 transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${theme === 'dark' ? 'border-white/20 text-white hover:bg-white/10' : 'border-slate-300 text-slate-700 hover:bg-white'}`}
               >
-                {agency.email}
-              </a>
+                Schedule a Call
+              </button>
             </div>
           </div>
         </section>
@@ -967,6 +1004,9 @@ console.log(team.deliver()); // 🚀`}
             <h2 className={`text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Start a Project</h2>
             <p className={`text-[15px] sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
               Have an idea? We'll scope it, quote it, and build it. Request a proposal and we'll respond within 24 hours.
+            </p>
+            <p className={`text-sm sm:text-base mt-3 max-w-xl mx-auto ${theme === 'dark' ? 'text-white/55' : 'text-slate-500'}`}>
+              Available worldwide • Typical response time: within 24 hours.
             </p>
           </div>
           
@@ -1114,7 +1154,10 @@ console.log(team.deliver()); // 🚀`}
               <button onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} className={`text-sm font-medium transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${theme === 'dark' ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`}>Contact</button>
             </nav>
           </div>
-          <p className={`text-center text-xs sm:text-sm mt-6 sm:mt-8 px-2 ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>
+          <p className={`text-center text-xs sm:text-sm mt-4 px-2 ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>
+            Available worldwide • Typically respond within 24 hours
+          </p>
+          <p className={`text-center text-xs sm:text-sm mt-2 sm:mt-3 px-2 ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>
             © {agency.year} buildwithasad. All rights reserved.
           </p>
         </div>

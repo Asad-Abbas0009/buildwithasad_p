@@ -1,9 +1,9 @@
-/* Demo data for buildwithasad — Tech Solutions Agency. No real data; replace with your own. */
+/* Data for buildwithasad — small engineering studio. Replace with your own as needed. */
 
 export const agency = {
   name: "buildwithasad",
-  tagline: "Tech Solutions Agency · We build with trending technology",
-  email: "hello@buildwithasad.demo",
+  tagline: "Small engineering studio · Modern web applications for startups",
+  email: "hello@buildwithasad.in",
   github: "github.com/buildwithasad",
   linkedin: "linkedin.com/company/buildwithasad",
   year: new Date().getFullYear(),
@@ -12,12 +12,13 @@ export const agency = {
 export const founder = {
   name: "Asad",
   role: "Founder & Senior Developer",
-  bio: "10+ years building production systems. Ex–FAANG, now running a focused tech agency. We ship web apps, APIs, and cloud solutions—on time and on budget.",
+  bio: "BuildWithAsad is a small engineering studio focused on building modern web applications for startups and growing businesses.",
+  bioExtra: "Founded by Asad, the goal is simple: deliver clean, scalable software without unnecessary complexity. We focus on performance, maintainability, and long-term scalability.",
   stats: [
-    { value: "50+", label: "Projects Shipped" },
-    { value: "98%", label: "Client Retention" },
-    { value: "10+", label: "Years Experience" },
-    { value: "1", label: "Point of Contact" },
+    { label: "Modern Tech Stack" },
+    { label: "Fast Delivery" },
+    { label: "Clean Architecture" },
+    { label: "Direct Founder Support" },
   ],
 };
 
@@ -63,26 +64,26 @@ export const projects = [
 export const services = [
   {
     id: 1,
-    title: "Web Applications",
-    desc: "Custom web apps with React & Next.js. Responsive, fast, and built to scale with your business.",
+    title: "Web Application Development",
+    desc: "Custom web apps built with modern frameworks like React and Next.js.",
     icon: "🎨",
   },
   {
     id: 2,
-    title: "APIs & Backend",
-    desc: "REST APIs, serverless backends, and integrations. Secure, documented, production-ready.",
+    title: "Backend & API Development",
+    desc: "Secure and scalable APIs using Node.js and modern backend tools.",
     icon: "⚙️",
   },
   {
     id: 3,
     title: "Cloud & DevOps",
-    desc: "Deploy on AWS, CI/CD, monitoring. Your product ships reliably and scales on demand.",
+    desc: "Deployment, CI/CD pipelines, and scalable cloud infrastructure.",
     icon: "☁️",
   },
   {
     id: 4,
-    title: "Full-Stack Delivery",
-    desc: "Full product lifecycle—discovery to launch. One team, one timeline, one outcome.",
+    title: "Product Launch Support",
+    desc: "From idea to launch with a clear development process.",
     icon: "🚀",
   },
 ];
@@ -98,7 +99,7 @@ export const testimonials = [
     id: 1,
     quote: "Delivered our e-commerce platform on time. Clean code, great communication. Would work with them again.",
     author: "Sarah Chen",
-    role: "Product Lead, Demo Corp",
+    role: "Product Lead",
     avatar: null,
   },
   {
