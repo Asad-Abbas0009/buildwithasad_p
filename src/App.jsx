@@ -327,31 +327,31 @@ export default function App() {
         <div className="fixed inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)', backgroundSize: '48px 48px' }} aria-hidden />
       )}
       <header className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-all duration-500 pt-[env(safe-area-inset-top)] ${theme === 'dark' ? 'bg-[#080a0c]/95 border-cyan-500/20 shadow-lg shadow-black/30' : 'bg-white/90 border-slate-200/50 shadow-md shadow-slate-200/30'}`}>
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <a href="#hero" className="flex items-center gap-2 sm:gap-3 min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c]">
-              <div className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 ${logoError ? 'bg-cyan-500' : 'bg-white/10'}`}>
-                {!logoError ? (
-                  <img src="/BwA.png" alt="buildwithasad" className="w-full h-full object-contain p-0.5" width="40" height="40" loading="lazy" onError={() => setLogoError(true)} />
-                ) : (
-                  <span className="text-white font-bold text-sm">bwa</span>
-                )}
-              </div>
-              <span className={`text-base sm:text-lg font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
-                <span className="sm:hidden">BwA</span>
-                <span className="hidden sm:inline">buildwithasad</span>
-              </span>
-            </a>
-          </div>
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-4">
+          {/* Left: logo + text */}
+          <a href="#hero" className="flex items-center gap-2 sm:gap-3 min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c] shrink-0">
+            <div className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 ${logoError ? 'bg-cyan-500' : 'bg-white/10'}`}>
+              {!logoError ? (
+                <img src="/BwA.png" alt="buildwithasad" className="w-full h-full object-contain p-0.5" width="40" height="40" loading="lazy" onError={() => setLogoError(true)} />
+              ) : (
+                <span className="text-white font-bold text-sm">bwa</span>
+              )}
+            </div>
+            <span className={`text-base sm:text-lg font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
+              <span className="sm:hidden">BwA</span>
+              <span className="hidden sm:inline">buildwithasad</span>
+            </span>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8" aria-label="Main">
+          {/* Center: nav (desktop only) */}
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 flex-1 justify-center" aria-label="Main">
             {navLinks.map(({ id, label }) => {
               const isActive = activeSection === id;
               return (
                 <button
                   key={id}
                   onClick={() => scrollToSection(id)}
-                  className={`font-medium transition-all duration-300 py-2 border-b-2 ${isActive ? 'border-cyan-400' : 'border-transparent hover:border-cyan-400'} ${theme === 'dark' ? 'text-white' : 'text-slate-700 hover:text-cyan-600'}`}
+                  className={`font-medium transition-all duration-300 py-2 border-b-2 whitespace-nowrap ${isActive ? 'border-cyan-400' : 'border-transparent hover:border-cyan-400'} ${theme === 'dark' ? 'text-white' : 'text-slate-700 hover:text-cyan-600'}`}
                   aria-current={isActive ? 'true' : undefined}
                 >
                   {label}
@@ -360,7 +360,8 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center justify-end gap-2 sm:gap-4">
+          {/* Right: theme + hamburger (and desktop CTAs) */}
+          <div className="flex items-center justify-end gap-2 sm:gap-4 shrink-0">
             <button
               onClick={() => scrollToSection("projects")}
               className={`hidden sm:inline-flex items-center px-4 py-2.5 rounded-lg font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${theme === 'dark' ? 'text-white/90 hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'}`}
@@ -374,28 +375,30 @@ export default function App() {
               Get in Touch
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
             </button>
-            <button
-              onClick={() => setTheme(t => (t === "light" ? "dark" : "light"))}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className={`p-2.5 rounded-lg transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${theme === 'dark' ? 'text-white hover:bg-white/10' : 'text-slate-600 hover:bg-slate-100'}`}
-            >
-              <IconTheme dark={theme === "dark"} />
-            </button>
-            {/* Mobile menu toggle */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((o) => !o)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              className={`md:hidden p-2.5 rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${theme === 'dark' ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'}`}
-            >
-              {mobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-              )}
-            </button>
+            {/* Mobile: theme + menu with clear spacing and touch targets */}
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button
+                onClick={() => setTheme(t => (t === "light" ? "dark" : "light"))}
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                className={`flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-lg transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${theme === 'dark' ? 'focus-visible:ring-offset-[#080a0c] text-white hover:bg-white/10' : 'focus-visible:ring-offset-white text-slate-600 hover:bg-slate-100'}`}
+              >
+                <IconTheme dark={theme === "dark"} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((o) => !o)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                className={`md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] p-2.5 rounded-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${theme === 'dark' ? 'focus-visible:ring-offset-[#080a0c] text-white hover:bg-white/10' : 'focus-visible:ring-offset-white text-slate-700 hover:bg-slate-100'}`}
+              >
+                {mobileMenuOpen ? (
+                  <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                ) : (
+                  <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
