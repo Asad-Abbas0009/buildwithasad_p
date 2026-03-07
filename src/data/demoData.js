@@ -1,0 +1,196 @@
+/* Demo data for buildwithasad — Tech Solutions Agency. No real data; replace with your own. */
+
+export const agency = {
+  name: "buildwithasad",
+  tagline: "Tech Solutions Agency · We build with trending technology",
+  email: "hello@buildwithasad.demo",
+  github: "github.com/buildwithasad",
+  linkedin: "linkedin.com/company/buildwithasad",
+  year: new Date().getFullYear(),
+};
+
+export const founder = {
+  name: "Asad",
+  role: "Founder & Senior Developer",
+  bio: "10+ years building production systems. Ex–FAANG, now running a focused tech agency. We ship web apps, APIs, and cloud solutions—on time and on budget.",
+  stats: [
+    { value: "50+", label: "Projects Shipped" },
+    { value: "98%", label: "Client Retention" },
+    { value: "10+", label: "Years Experience" },
+    { value: "1", label: "Point of Contact" },
+  ],
+};
+
+export const projects = [
+  {
+    id: 1,
+    title: "E-Commerce Platform",
+    desc: "Full-stack e-commerce with auth, product catalog, cart, and payment integration. Admin dashboard for inventory and orders.",
+    outcome: "Live in production",
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "AWS S3"],
+    link: "#",
+  },
+  {
+    id: 2,
+    title: "Task Management App",
+    desc: "Collaborative task system with real-time updates, roles, file uploads, and notifications. Next.js SSR for performance and scale.",
+    outcome: "Shipped on time",
+    tech: ["Next.js", "Python", "MySQL", "AWS", "GitHub Actions"],
+    link: "#",
+  },
+  {
+    id: 3,
+    title: "Blog Platform with CMS",
+    desc: "CMS with markdown editor, S3 image uploads, comments, and SEO. CI/CD for one-click deploy.",
+    outcome: "Fully automated",
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "AWS S3", "Jenkins"],
+    link: "#",
+  },
+];
+
+export const services = [
+  {
+    id: 1,
+    title: "Web Applications",
+    desc: "Custom web apps with React & Next.js. Responsive, fast, and built to scale with your business.",
+    icon: "🎨",
+  },
+  {
+    id: 2,
+    title: "APIs & Backend",
+    desc: "REST APIs, serverless backends, and integrations. Secure, documented, production-ready.",
+    icon: "⚙️",
+  },
+  {
+    id: 3,
+    title: "Cloud & DevOps",
+    desc: "Deploy on AWS, CI/CD, monitoring. Your product ships reliably and scales on demand.",
+    icon: "☁️",
+  },
+  {
+    id: 4,
+    title: "Full-Stack Delivery",
+    desc: "Full product lifecycle—discovery to launch. One team, one timeline, one outcome.",
+    icon: "🚀",
+  },
+];
+
+export const processSteps = [
+  { step: 1, title: "Discovery", desc: "We align on scope, timeline, and tech. You get a clear proposal and quote." },
+  { step: 2, title: "Build", desc: "Sprints, demos, and direct communication. No black box—you see progress weekly." },
+  { step: 3, title: "Launch", desc: "We deploy, document, and hand over. Optional support and maintenance." },
+];
+
+export const testimonials = [
+  {
+    id: 1,
+    quote: "Delivered our e-commerce platform on time. Clean code, great communication. Would work with them again.",
+    author: "Sarah Chen",
+    role: "Product Lead, Demo Corp",
+    avatar: null,
+  },
+  {
+    id: 2,
+    quote: "Finally a dev who gets both product and engineering. Our task app is in production and users love it.",
+    author: "Marcus Webb",
+    role: "Startup Founder",
+    avatar: null,
+  },
+  {
+    id: 3,
+    quote: "From zero to live blog with CMS in 8 weeks. Professional and no surprises on scope or cost.",
+    author: "Elena Rodriguez",
+    role: "Content Director",
+    avatar: null,
+  },
+];
+
+export const faq = [
+  {
+    id: 1,
+    q: "What tech stack do you use?",
+    a: "We use modern, proven tech: React/Next.js for frontend, Node.js or Python for backend, MongoDB or MySQL for data, and AWS for hosting. We pick based on your project needs.",
+  },
+  {
+    id: 2,
+    q: "How long does a typical project take?",
+    a: "Small projects (landing + API): 2–4 weeks. Full web apps: 6–12 weeks. We give a fixed timeline and quote after discovery.",
+  },
+  {
+    id: 3,
+    q: "Do you work with startups only?",
+    a: "No. We work with startups, SMBs, and teams that need a senior dev and clear delivery. If you have a spec or idea, we can scope it.",
+  },
+  {
+    id: 4,
+    q: "Can you maintain or scale our existing app?",
+    a: "Yes. We do audits, refactors, new features, and DevOps. Send us your repo (or a summary) and we’ll propose next steps.",
+  },
+];
+
+export const skills = [
+  { name: "React", icon: "react", color: "from-blue-400 to-blue-600" },
+  { name: "Next.js", icon: "nextjs", color: "from-black to-gray-800" },
+  { name: "JavaScript", icon: "javascript", color: "from-yellow-300 to-yellow-500" },
+  { name: "TypeScript", icon: "typescript", color: "from-blue-500 to-blue-700" },
+  { name: "Tailwind CSS", icon: "tailwind", color: "from-cyan-400 to-cyan-600" },
+  { name: "Node.js", icon: "nodejs", color: "from-green-400 to-green-600" },
+  { name: "Python", icon: "python", color: "from-yellow-400 to-yellow-600" },
+  { name: "Express.js", icon: "express", color: "from-gray-400 to-gray-600" },
+  { name: "MongoDB", icon: "mongodb", color: "from-green-500 to-green-700" },
+  { name: "PostgreSQL", icon: "postgresql", color: "from-blue-500 to-blue-700" },
+  { name: "AWS", icon: "aws", color: "from-orange-400 to-orange-600" },
+  { name: "Docker", icon: "docker", color: "from-blue-400 to-blue-600" },
+  { name: "Git", icon: "git", color: "from-red-500 to-red-700" },
+  { name: "GitHub Actions", icon: "github", color: "from-gray-500 to-gray-700" },
+];
+
+export const techDomains = [
+  {
+    id: "frontend",
+    title: "Frontend Engineering",
+    desc: "Pixel-perfect interfaces with blazing performance. We build SPAs, SSR apps, and progressive web apps that users love.",
+    icon: "layout",
+    gradient: "from-cyan-500 to-blue-600",
+    borderGlow: "cyan",
+    stack: ["React 19", "Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    highlight: "< 100ms TTI",
+  },
+  {
+    id: "backend",
+    title: "Backend & APIs",
+    desc: "Scalable, secure APIs and microservices. From REST to GraphQL, real-time WebSockets, and serverless functions.",
+    icon: "server",
+    gradient: "from-fuchsia-500 to-purple-600",
+    borderGlow: "fuchsia",
+    stack: ["Node.js", "Python", "Express.js", "FastAPI", "GraphQL", "WebSockets"],
+    highlight: "99.9% uptime",
+  },
+  {
+    id: "data",
+    title: "Data & AI",
+    desc: "Modern data pipelines, AI integrations, and intelligent features. We connect LLMs, vector search, and analytics into your product.",
+    icon: "brain",
+    gradient: "from-violet-500 to-fuchsia-600",
+    borderGlow: "violet",
+    stack: ["PostgreSQL", "MongoDB", "Redis", "OpenAI API", "Pinecone", "LangChain"],
+    highlight: "AI-powered",
+  },
+  {
+    id: "cloud",
+    title: "Cloud & DevOps",
+    desc: "Infrastructure as code, CI/CD, containers, and monitoring. We ship reliably and scale on demand.",
+    icon: "cloud",
+    gradient: "from-orange-500 to-red-500",
+    borderGlow: "orange",
+    stack: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "Vercel"],
+    highlight: "Auto-scaling",
+  },
+];
+
+export const latestTech = [
+  { name: "AI Agents", desc: "LLM-powered workflows and autonomous agents", tag: "2025+" },
+  { name: "Edge Computing", desc: "Deploy at the edge for sub-50ms latency", tag: "Latest" },
+  { name: "Server Components", desc: "React Server Components for zero-bundle backends", tag: "Next.js 15" },
+  { name: "Vector Databases", desc: "Semantic search and RAG pipelines", tag: "AI" },
+];
