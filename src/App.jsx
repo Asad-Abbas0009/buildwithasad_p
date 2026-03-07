@@ -326,17 +326,22 @@ export default function App() {
       {theme === 'dark' && (
         <div className="fixed inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)', backgroundSize: '48px 48px' }} aria-hidden />
       )}
-      <header className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-all duration-500 ${theme === 'dark' ? 'bg-[#080a0c]/95 border-cyan-500/20 shadow-lg shadow-black/30' : 'bg-white/90 border-slate-200/50 shadow-md shadow-slate-200/30'}`}>
+      <header className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-all duration-500 pt-[env(safe-area-inset-top)] ${theme === 'dark' ? 'bg-[#080a0c]/95 border-cyan-500/20 shadow-lg shadow-black/30' : 'bg-white/90 border-slate-200/50 shadow-md shadow-slate-200/30'}`}>
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 ${logoError ? 'bg-cyan-500' : 'bg-white/10'}`}>
-              {!logoError ? (
-                <img src="/BwA.png" alt="buildwithasad" className="w-full h-full object-contain p-0.5" width="40" height="40" loading="lazy" onError={() => setLogoError(true)} />
-              ) : (
-                <span className="text-white font-bold text-sm">bwa</span>
-              )}
-            </div>
-            <span className={`text-base sm:text-lg font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>buildwithasad</span>
+            <a href="#hero" className="flex items-center gap-2 sm:gap-3 min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c]">
+              <div className={`relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 ${logoError ? 'bg-cyan-500' : 'bg-white/10'}`}>
+                {!logoError ? (
+                  <img src="/BwA.png" alt="buildwithasad" className="w-full h-full object-contain p-0.5" width="40" height="40" loading="lazy" onError={() => setLogoError(true)} />
+                ) : (
+                  <span className="text-white font-bold text-sm">bwa</span>
+                )}
+              </div>
+              <span className={`text-base sm:text-lg font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
+                <span className="sm:hidden">BwA</span>
+                <span className="hidden sm:inline">buildwithasad</span>
+              </span>
+            </a>
           </div>
 
           <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8" aria-label="Main">
