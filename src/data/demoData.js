@@ -32,7 +32,7 @@ export const projects = [
     resultBadge: "+28% Conversion Rate",
     tech: ["React", "Node.js", "WooCommerce", "MongoDB", "AWS S3"],
     link: "#",
-    image: null, // optional: "/case-study-1.jpg"
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=450&fit=crop",
   },
   {
     id: 2,
@@ -44,7 +44,7 @@ export const projects = [
     resultBadge: "3x Faster Load Time",
     tech: ["Next.js", "Python", "MySQL", "AWS", "GitHub Actions"],
     link: "#",
-    image: null,
+    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=450&fit=crop",
   },
   {
     id: 3,
@@ -56,7 +56,7 @@ export const projects = [
     resultBadge: "40% Traffic Growth",
     tech: ["React", "Node.js", "Express.js", "MongoDB", "AWS S3", "Jenkins"],
     link: "#",
-    image: null,
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=450&fit=crop",
   },
 ];
 

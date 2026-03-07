@@ -795,13 +795,13 @@ console.log(team.deliver()); // 🚀`}
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {projects.map((p, index) => (
-              <article key={p.id} className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden animate-fade-in-up card-lift min-w-0 ${theme === 'dark' ? 'bg-white/[0.04] border border-cyan-500/15 backdrop-blur-sm' : 'bg-white/90 border border-slate-200/80 shadow-lg'}`} style={{ animationDelay: `${index * 0.15}s` }}>
+              <article key={p.id} className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden animate-fade-in-up min-w-0 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl ${theme === 'dark' ? 'bg-white/[0.04] border border-cyan-500/15 backdrop-blur-sm shadow-lg' : 'bg-white/90 border border-slate-200/80 shadow-lg hover:shadow-xl'}`} style={{ animationDelay: `${index * 0.15}s` }}>
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-cyan-400/0 group-hover:from-cyan-500/5 group-hover:to-cyan-400/5 transition-all duration-500" />
                 <div className="relative z-10 flex flex-col h-full min-w-0">
-                  {/* Screenshot / project preview — consistent aspect, responsive rounding */}
-                  <div className="relative w-full aspect-video overflow-hidden rounded-t-2xl sm:rounded-t-3xl flex-shrink-0 bg-clip-padding">
+                  {/* Project screenshot — fixed height, rounded, cover, shadow */}
+                  <div className="relative w-full h-[180px] overflow-hidden rounded-t-2xl sm:rounded-t-3xl flex-shrink-0">
                     {p.image ? (
-                      <img src={p.image} alt="" className="w-full h-full object-cover shadow-md" loading="lazy" />
+                      <img src={p.image} alt="" className="w-full h-full object-cover rounded-t-2xl sm:rounded-t-3xl shadow-[0_4px_14px_rgba(0,0,0,0.2)]" loading="lazy" />
                     ) : (
                       <div className={`w-full h-full flex items-center justify-center ${theme === 'dark' ? 'bg-gradient-to-br from-white/[0.06] to-white/[0.02]' : 'bg-gradient-to-br from-slate-100 to-slate-50'}`}>
                         <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center ${theme === 'dark' ? 'bg-cyan-500/20 text-cyan-400' : 'bg-cyan-100 text-cyan-600'}`}>
@@ -810,7 +810,7 @@ console.log(team.deliver()); // 🚀`}
                       </div>
                     )}
                     <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
-                      <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold rounded-md sm:rounded-lg shadow-sm whitespace-nowrap overflow-hidden text-ellipsis max-w-[120px] sm:max-w-none sm:overflow-visible sm:text-clip ${theme === 'dark' ? 'bg-cyan-500/90 text-[#080a0c]' : 'bg-cyan-500 text-white'}`} title={p.resultBadge}>
+                      <span className={`inline-block px-3 py-1.5 text-[10px] sm:text-xs font-semibold rounded-lg whitespace-nowrap overflow-hidden text-ellipsis max-w-[120px] sm:max-w-none sm:overflow-visible sm:text-clip tracking-wide shadow-[0_0_14px_rgba(34,211,238,0.4)] ${theme === 'dark' ? 'bg-cyan-400 text-[#080a0c]' : 'bg-cyan-400 text-white'}`} title={p.resultBadge}>
                         {p.resultBadge}
                       </span>
                     </div>
@@ -822,15 +822,15 @@ console.log(team.deliver()); // 🚀`}
 
                     <div className="space-y-2 sm:space-y-3 flex-grow">
                       <div>
-                        <span className={`font-semibold block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>Problem</span>
+                        <span className={`font-semibold tracking-wide block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>Problem</span>
                         <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{p.problem}</p>
                       </div>
                       <div>
-                        <span className={`font-semibold block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>Solution</span>
+                        <span className={`font-semibold tracking-wide block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>Solution</span>
                         <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{p.solution}</p>
                       </div>
                       <div className={`rounded-lg sm:rounded-xl p-2.5 sm:p-3 ${theme === 'dark' ? 'bg-cyan-500/10 border border-cyan-500/20' : 'bg-cyan-50 border border-cyan-200/80'}`}>
-                        <span className={`font-semibold block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-cyan-300' : 'text-cyan-700'}`}>Result</span>
+                        <span className={`font-semibold tracking-wide block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-cyan-300' : 'text-cyan-700'}`}>Result</span>
                         <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>
                           🚀 {p.result}
                         </p>
@@ -838,7 +838,7 @@ console.log(team.deliver()); // 🚀`}
                     </div>
 
                     <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
-                      {p.tech.map((t) => (
+                      {p.tech.slice(0, 3).map((t) => (
                         <span key={t} className={`px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-medium rounded-full ${theme === 'dark' ? 'bg-white/10 text-white/90' : 'bg-slate-100 text-slate-700'}`}>
                           {t}
                         </span>
@@ -850,7 +850,7 @@ console.log(team.deliver()); // 🚀`}
                         View Website
                       </a>
                       <button type="button" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} className="min-h-[44px] px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-400 font-medium rounded-xl transition-all duration-300 text-sm sm:text-base">
-                        See Results
+                        View Case Study
                       </button>
                     </div>
                   </div>
@@ -863,7 +863,7 @@ console.log(team.deliver()); // 🚀`}
           <div className={`mt-10 sm:mt-14 lg:mt-20 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 text-center ${theme === 'dark' ? 'bg-white/[0.03] border border-cyan-500/20' : 'bg-slate-100/80 border border-slate-200'}`}>
             <h3 className={`text-lg sm:text-xl lg:text-3xl font-bold mb-1.5 sm:mb-2 px-1 ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Ready to build your next project?</h3>
             <p className={`text-[13px] sm:text-base max-w-xl mx-auto mb-4 sm:mb-6 px-2 ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
-              We help businesses build fast, scalable, and conversion-focused websites.
+              We help startups and businesses build fast, scalable, and high-converting digital products.
             </p>
             <button
               type="button"
