@@ -776,7 +776,7 @@ console.log(team.deliver()); // 🚀`}
           </div>
         </section>
 
-        {/* PROJECTS — Modern mobile: accent header */}
+        {/* PROJECTS — Agency portfolio: client results, case study cards, CTA */}
         <section id="projects" className="py-14 sm:py-20 lg:py-28">
           <div className={`mb-8 sm:mb-16 animate-fade-in-up rounded-2xl sm:rounded-none p-5 sm:p-0 text-center border-l-4 sm:border-l-0 border-cyan-500 ${theme === 'dark' ? 'bg-white/[0.04] sm:bg-transparent border-cyan-500/40' : 'bg-cyan-50/80 sm:bg-transparent border-cyan-500'}`}>
             <span className={`inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2 sm:mb-3 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
@@ -785,41 +785,94 @@ console.log(team.deliver()); // 🚀`}
             </span>
             <h2 className={`text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Case Studies</h2>
             <p className={`text-[15px] sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
-              Selected projects we've delivered for clients. Each one scoped, built, and shipped with modern tech.
+              Real projects delivered for startups and businesses. Each project focuses on solving a specific problem and delivering measurable results.
             </p>
           </div>
+
+          <p className={`text-center text-xs sm:text-sm font-medium mb-4 sm:mb-6 lg:mb-8 px-2 ${theme === 'dark' ? 'text-white/60' : 'text-slate-500'}`}>
+            Trusted by startups and growing businesses.
+          </p>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {projects.map((p, index) => (
-              <article key={p.id} className={`group relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-8 overflow-hidden animate-fade-in-up card-lift ${theme === 'dark' ? 'bg-white/[0.04] border border-cyan-500/15 backdrop-blur-sm' : 'bg-white/90 border border-slate-200/80 shadow-lg'}`} style={{animationDelay: `${index * 0.15}s`}}>
+              <article key={p.id} className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden animate-fade-in-up card-lift min-w-0 ${theme === 'dark' ? 'bg-white/[0.04] border border-cyan-500/15 backdrop-blur-sm' : 'bg-white/90 border border-slate-200/80 shadow-lg'}`} style={{ animationDelay: `${index * 0.15}s` }}>
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-cyan-400/0 group-hover:from-cyan-500/5 group-hover:to-cyan-400/5 transition-all duration-500" />
-                <div className="relative z-10 space-y-6">
-                  <div className="flex items-start justify-between">
-                    <span className={`text-xs font-semibold uppercase tracking-wide ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>Case Study {p.id}</span>
-                    <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full border border-emerald-500/30">
-                      {p.outcome}
-                    </span>
-                  </div>
-                  <h3 className={`text-xl font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{p.title}</h3>
-                  <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{p.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span key={t} className={`px-3 py-1 text-xs font-medium rounded-full ${theme === 'dark' ? 'bg-white/10 text-white/90' : 'bg-slate-100 text-slate-700'}`}>
-                        {t}
+                <div className="relative z-10 flex flex-col h-full min-w-0">
+                  {/* Screenshot / project preview — consistent aspect, responsive rounding */}
+                  <div className="relative w-full aspect-video overflow-hidden rounded-t-2xl sm:rounded-t-3xl flex-shrink-0 bg-clip-padding">
+                    {p.image ? (
+                      <img src={p.image} alt="" className="w-full h-full object-cover shadow-md" loading="lazy" />
+                    ) : (
+                      <div className={`w-full h-full flex items-center justify-center ${theme === 'dark' ? 'bg-gradient-to-br from-white/[0.06] to-white/[0.02]' : 'bg-gradient-to-br from-slate-100 to-slate-50'}`}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center ${theme === 'dark' ? 'bg-cyan-500/20 text-cyan-400' : 'bg-cyan-100 text-cyan-600'}`}>
+                          <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" /></svg>
+                        </div>
+                      </div>
+                    )}
+                    <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
+                      <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-bold rounded-md sm:rounded-lg shadow-sm whitespace-nowrap overflow-hidden text-ellipsis max-w-[120px] sm:max-w-none sm:overflow-visible sm:text-clip ${theme === 'dark' ? 'bg-cyan-500/90 text-[#080a0c]' : 'bg-cyan-500 text-white'}`} title={p.resultBadge}>
+                        {p.resultBadge}
                       </span>
-                    ))}
+                    </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 pt-4 border-t border-white/10 dark:border-cyan-500/10">
-                    <a href={p.link} className="flex-1 text-center min-h-[44px] flex items-center justify-center px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-medium rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
-                      View Project
-                    </a>
-                    <button className="min-h-[44px] px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-400 font-medium rounded-xl transition-all duration-300">
-                      Read Case Study
-                    </button>
+
+                  <div className="p-4 sm:p-6 lg:p-8 flex flex-col flex-grow min-w-0">
+                    <span className={`text-[11px] sm:text-xs font-semibold uppercase tracking-wide mb-0.5 sm:mb-1 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>{p.clientIndustry}</span>
+                    <h3 className={`text-base sm:text-lg lg:text-xl font-bold mb-2 sm:mb-3 leading-snug ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{p.title}</h3>
+
+                    <div className="space-y-2 sm:space-y-3 flex-grow">
+                      <div>
+                        <span className={`font-semibold block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>Problem</span>
+                        <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{p.problem}</p>
+                      </div>
+                      <div>
+                        <span className={`font-semibold block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>Solution</span>
+                        <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{p.solution}</p>
+                      </div>
+                      <div className={`rounded-lg sm:rounded-xl p-2.5 sm:p-3 ${theme === 'dark' ? 'bg-cyan-500/10 border border-cyan-500/20' : 'bg-cyan-50 border border-cyan-200/80'}`}>
+                        <span className={`font-semibold block mb-0.5 text-xs sm:text-sm ${theme === 'dark' ? 'text-cyan-300' : 'text-cyan-700'}`}>Result</span>
+                        <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>
+                          🚀 {p.result}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-3 sm:mt-4">
+                      {p.tech.map((t) => (
+                        <span key={t} className={`px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-medium rounded-full ${theme === 'dark' ? 'bg-white/10 text-white/90' : 'bg-slate-100 text-slate-700'}`}>
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-white/10 dark:border-cyan-500/10">
+                      <a href={p.link} className="flex-1 text-center min-h-[44px] flex items-center justify-center px-4 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-medium rounded-xl transition-all duration-300 shadow-md hover:shadow-lg text-sm sm:text-base">
+                        View Website
+                      </a>
+                      <button type="button" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} className="min-h-[44px] px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 hover:border-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-400 font-medium rounded-xl transition-all duration-300 text-sm sm:text-base">
+                        See Results
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* CTA below case studies — responsive padding and button */}
+          <div className={`mt-10 sm:mt-14 lg:mt-20 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 text-center ${theme === 'dark' ? 'bg-white/[0.03] border border-cyan-500/20' : 'bg-slate-100/80 border border-slate-200'}`}>
+            <h3 className={`text-lg sm:text-xl lg:text-3xl font-bold mb-1.5 sm:mb-2 px-1 ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Ready to build your next project?</h3>
+            <p className={`text-[13px] sm:text-base max-w-xl mx-auto mb-4 sm:mb-6 px-2 ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
+              We help businesses build fast, scalable, and conversion-focused websites.
+            </p>
+            <button
+              type="button"
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 text-sm sm:text-base"
+            >
+              Start Your Project
+              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </button>
           </div>
         </section>
 
