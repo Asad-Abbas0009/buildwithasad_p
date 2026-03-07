@@ -337,10 +337,7 @@ export default function App() {
                 <span className="text-white font-bold text-sm">bwa</span>
               )}
             </div>
-            <span className={`text-base sm:text-lg font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
-              <span className="sm:hidden">BwA</span>
-              <span className="hidden sm:inline">buildwithasad</span>
-            </span>
+            <span className={`text-base sm:text-lg font-semibold truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>buildwithasad</span>
           </a>
 
           {/* Center: nav (desktop only) */}
