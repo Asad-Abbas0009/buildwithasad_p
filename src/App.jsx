@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   agency,
   founder,
   projects,
-  services,
   skills,
   techDomains,
   latestTech,
@@ -11,6 +10,10 @@ import {
   testimonials,
   faq,
 } from "./data/demoData";
+
+/* Hero background clip — place files in /public (e.g. public/hero.mp4, optional hero-poster.jpg) */
+const HERO_VIDEO_SRC = "/hero.mp4";
+const HERO_VIDEO_POSTER = "/hero-poster.jpg";
 
 /* buildwithasad — Tech Solutions Agency. All data is demo; replace with your own. */
 
@@ -261,6 +264,11 @@ export default function App() {
   const [logoError, setLogoError] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [heroVideoError, setHeroVideoError] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const heroVideoRef = useRef(null);
+
+  const heroVideoBackground = !prefersReducedMotion && !heroVideoError;
 
   useEffect(() => {
     if (theme === "dark") {
@@ -292,6 +300,26 @@ export default function App() {
     return () => observers.forEach((o) => o.disconnect());
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = () => setPrefersReducedMotion(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = heroVideoRef.current;
+    if (!el || prefersReducedMotion || heroVideoError) return;
+    const play = () => {
+      const p = el.play();
+      if (p !== undefined) p.catch(() => {});
+    };
+    play();
+    el.addEventListener("loadeddata", play);
+    return () => el.removeEventListener("loadeddata", play);
+  }, [prefersReducedMotion, heroVideoError]);
+
   function sendContact(e) {
     e.preventDefault();
     setStatus("sending");
@@ -312,6 +340,78 @@ export default function App() {
     { id: "projects", label: "Work" },
     { id: "about", label: "About" },
     { id: "contact", label: "Contact" },
+  ];
+
+  const offeredServices = [
+    {
+      id: "website-development",
+      title: "Website Development",
+      desc: "Modern, responsive websites that help your business look professional and win more clients.",
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="3" y="4" width="18" height="14" rx="2.5" />
+          <path d="M3 9h18" />
+        </svg>
+      ),
+    },
+    {
+      id: "frontend-ui-development",
+      title: "Frontend UI Development",
+      desc: "Clean, user-friendly interfaces that make your product easier to use and trust.",
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="4" y="4" width="7" height="7" rx="1.5" />
+          <rect x="13" y="4" width="7" height="4" rx="1.5" />
+          <rect x="13" y="10" width="7" height="10" rx="1.5" />
+          <rect x="4" y="13" width="7" height="7" rx="1.5" />
+        </svg>
+      ),
+    },
+    {
+      id: "website-optimization-fixes",
+      title: "Website Optimization & Fixes",
+      desc: "Faster load times, bug fixes, and better responsiveness so visitors stay and convert.",
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M13 2L4 14h7l-1 8 10-14h-7l0-6z" />
+        </svg>
+      ),
+    },
+    {
+      id: "ecommerce-development",
+      title: "E-commerce Development",
+      desc: "Online stores with secure payments and a smooth checkout experience built to drive sales.",
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <circle cx="9" cy="20" r="1.5" />
+          <circle cx="17" cy="20" r="1.5" />
+          <path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.6H18a2 2 0 0 0 2-1.6L21 8H7" />
+        </svg>
+      ),
+    },
+    {
+      id: "landing-page-design",
+      title: "Landing Page Design",
+      desc: "High-converting landing pages designed to capture leads and move visitors to action.",
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M3 5h18v14H3z" />
+          <path d="M7 9h10M7 13h6" />
+          <path d="M15 16l2 2 4-4" />
+        </svg>
+      ),
+    },
+    {
+      id: "website-maintenance",
+      title: "Website Maintenance",
+      desc: "Ongoing updates, security checks, and reliable support to keep your site running smoothly.",
+      icon: (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1L7 17M17 7l2.1-2.1" />
+          <circle cx="12" cy="12" r="4" />
+        </svg>
+      ),
+    },
   ];
 
   return (
@@ -426,71 +526,149 @@ export default function App() {
       </header>
 
       <main id="main-content" className="max-w-7xl mx-auto px-3 sm:px-6 relative" tabIndex={-1}>
-        {/* HERO — Pixel Pals style: eyebrow, two-line headline, stats, primary CTA with icon */}
-        <section id="hero" className="pt-20 pb-16 lg:pt-28 lg:pb-24">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="space-y-8">
-              <p className={`text-sm font-medium uppercase tracking-widest animate-fade-in-up ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
-                Small engineering studio
-              </p>
-              <div className="relative">
-                {theme === 'dark' && (
-                  <div className="absolute -inset-4 bg-cyan-500/10 blur-3xl rounded-full hero-glow pointer-events-none" aria-hidden />
-                )}
-                <h1 className={`relative text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.08] tracking-tight animate-fade-in-up ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`} style={{ letterSpacing: '-0.03em' }}>
-                  We build fast, scalable web applications.
-                </h1>
+        {/* HERO — full-bleed background video + foreground copy */}
+        <section
+          id="hero"
+          className="relative left-1/2 -ml-[50vw] w-screen max-w-[100vw] overflow-hidden min-h-[min(90vh,920px)] flex flex-col justify-center"
+        >
+          {/* Background video + scrim */}
+          <div className="absolute inset-0 z-0" aria-hidden>
+            {heroVideoBackground && (
+              <video
+                ref={heroVideoRef}
+                className="absolute inset-0 h-full w-full object-cover pointer-events-none scale-105"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={HERO_VIDEO_POSTER}
+                onError={() => setHeroVideoError(true)}
+              >
+                <source src={HERO_VIDEO_SRC} type="video/mp4" />
+              </video>
+            )}
+            {heroVideoBackground && (
+              <>
+                <div className="absolute inset-0 bg-[#080a0c]/55" />
+                <div className="absolute inset-0 bg-gradient-to-br from-cyan-950/40 via-transparent to-[#080a0c]/70" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080a0c]/90 via-[#080a0c]/35 to-transparent" />
+              </>
+            )}
+            {!heroVideoBackground && (
+              <div
+                className={`absolute inset-0 ${theme === "dark" ? "bg-[#080a0c]" : "bg-gradient-to-br from-slate-100 to-blue-50"}`}
+              >
+                <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(34,211,238,.15) 0%, transparent 60%)" }} />
               </div>
-              <p className={`text-base sm:text-lg lg:text-xl leading-relaxed max-w-xl animate-fade-in-up animate-stagger-1 ${theme === 'dark' ? 'text-white/80' : 'text-slate-600'}`}>
-                We help startups and businesses design, build, and launch reliable web products using modern technologies like React, Next.js, and cloud infrastructure.
-              </p>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 animate-fade-in-up animate-stagger-2">
-                <button
-                  onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-xl hover:shadow-cyan-500/35 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c]"
-                >
-                  Start a Project
-                  <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                </button>
-                <button
-                  onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-                  className={`inline-flex items-center justify-center min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 font-semibold rounded-xl border-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c] ${theme === 'dark' ? 'bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/30' : 'bg-transparent border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400'}`}
-                >
-                  View Our Work
-                </button>
-              </div>
-              {/* Stats row — credibility points (no fake numbers) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-white/10 animate-fade-in-up animate-stagger-3">
-                {founder.stats.map((s, i) => (
-                  <div key={i} className={`flex items-center gap-2 ${theme === 'dark' ? 'text-white/90' : 'text-slate-700'}`}>
-                    <span className="text-cyan-400 shrink-0" aria-hidden>✓</span>
-                    <span className="text-sm sm:text-base font-medium">{s.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            )}
+          </div>
 
-            {/* Right: illustration — hidden on small screens to prioritize content */}
-            <div className="relative animate-fade-in-right min-h-[280px] lg:min-h-[400px] hidden lg:block">
-              <div className={`absolute inset-0 rounded-3xl overflow-hidden ${theme === 'dark' ? 'bg-white/[0.04] border border-cyan-500/25 shadow-2xl shadow-black/20' : 'bg-gradient-to-br from-slate-100 to-blue-50 border border-slate-200 shadow-xl'}`}>
-                <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, rgba(34,211,238,.15) 0%, transparent 60%)' }} />
-                <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-cyan-500/15 to-transparent" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 rounded-full border-2 border-cyan-400/30 flex items-center justify-center hero-glow">
-                  <div className="w-36 h-36 rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-400/15 shadow-inner" />
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 pt-20 pb-16 lg:pt-28 lg:pb-24">
+            <div
+              className={`grid gap-12 lg:gap-20 items-center ${heroVideoBackground ? "lg:grid-cols-1" : "lg:grid-cols-2"}`}
+            >
+              <div className={`space-y-8 ${heroVideoBackground ? "max-w-2xl" : ""}`}>
+                <p
+                  className={`text-sm font-medium uppercase tracking-widest animate-fade-in-up ${
+                    heroVideoBackground ? "text-cyan-300" : theme === "dark" ? "text-cyan-400" : "text-cyan-600"
+                  }`}
+                >
+                  Small engineering studio
+                </p>
+                <div className="relative">
+                  {theme === "dark" && !heroVideoBackground && (
+                    <div className="absolute -inset-4 bg-cyan-500/10 blur-3xl rounded-full hero-glow pointer-events-none" aria-hidden />
+                  )}
+                  <h1
+                    className={`relative text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.08] tracking-tight animate-fade-in-up ${
+                      heroVideoBackground ? "text-white" : theme === "dark" ? "text-white" : "text-slate-800"
+                    }`}
+                    style={{ letterSpacing: "-0.03em" }}
+                  >
+                    We build fast, scalable web applications.
+                  </h1>
                 </div>
-                <div className="absolute top-1/4 right-1/4 w-16 h-16 rounded-xl border border-cyan-400/25 bg-cyan-500/10 shadow-lg" />
-                <div className="absolute bottom-1/3 left-1/4 w-12 h-12 rounded-lg border border-cyan-400/25 bg-cyan-500/10 shadow-lg" />
-                <div className="absolute top-1/3 left-1/3 w-8 h-8 rounded-full bg-cyan-400/25 shadow-md" />
-                <div className="absolute bottom-1/4 right-1/3 w-10 h-10 rounded-lg border border-cyan-400/20 bg-cyan-500/5" />
+                <p
+                  className={`text-base sm:text-lg lg:text-xl leading-relaxed max-w-xl animate-fade-in-up animate-stagger-1 ${
+                    heroVideoBackground ? "text-white/85" : theme === "dark" ? "text-white/80" : "text-slate-600"
+                  }`}
+                >
+                  We help startups and businesses design, build, and launch reliable web products using modern technologies like React, Next.js, and cloud infrastructure.
+                </p>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 animate-fade-in-up animate-stagger-2">
+                  <button
+                    onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-xl hover:shadow-cyan-500/35 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c]"
+                  >
+                    Start a Project
+                    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </button>
+                  <button
+                    onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                    className={`inline-flex items-center justify-center min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 font-semibold rounded-xl border-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 ${
+                      heroVideoBackground
+                        ? "bg-white/10 border-white/25 text-white hover:bg-white/15 hover:border-white/40 focus-visible:ring-offset-[#080a0c]"
+                        : theme === "dark"
+                          ? "bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/30 focus-visible:ring-offset-[#080a0c]"
+                          : "bg-transparent border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus-visible:ring-offset-white"
+                    }`}
+                  >
+                    View Our Work
+                  </button>
+                </div>
+                <div
+                  className={`grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t animate-fade-in-up animate-stagger-3 ${
+                    heroVideoBackground ? "border-white/15" : "border-white/10"
+                  }`}
+                >
+                  {founder.stats.map((s, i) => (
+                    <div
+                      key={i}
+                      className={`flex items-center gap-2 ${
+                        heroVideoBackground ? "text-white/90" : theme === "dark" ? "text-white/90" : "text-slate-700"
+                      }`}
+                    >
+                      <span className="text-cyan-400 shrink-0" aria-hidden>
+                        ✓
+                      </span>
+                      <span className="text-sm sm:text-base font-medium">{s.label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
+
+              {!heroVideoBackground && (
+                <div className="relative animate-fade-in-right min-h-[220px] sm:min-h-[280px] lg:min-h-[400px] w-full">
+                  <div
+                    className={`absolute inset-0 rounded-3xl overflow-hidden ${
+                      theme === "dark"
+                        ? "bg-white/[0.04] border border-cyan-500/25 shadow-2xl shadow-black/20"
+                        : "bg-gradient-to-br from-slate-100 to-blue-50 border border-slate-200 shadow-xl"
+                    }`}
+                  >
+                    <div className="absolute inset-0 opacity-40" style={{ backgroundImage: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(34,211,238,.15) 0%, transparent 60%)" }} />
+                    <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-cyan-500/15 to-transparent" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 rounded-full border-2 border-cyan-400/30 flex items-center justify-center hero-glow">
+                      <div className="w-36 h-36 rounded-full bg-gradient-to-br from-cyan-500/20 to-cyan-400/15 shadow-inner" />
+                    </div>
+                    <div className="absolute top-1/4 right-1/4 w-16 h-16 rounded-xl border border-cyan-400/25 bg-cyan-500/10 shadow-lg" />
+                    <div className="absolute bottom-1/3 left-1/4 w-12 h-12 rounded-lg border border-cyan-400/25 bg-cyan-500/10 shadow-lg" />
+                    <div className="absolute top-1/3 left-1/3 w-8 h-8 rounded-full bg-cyan-400/25 shadow-md" />
+                    <div className="absolute bottom-1/4 right-1/3 w-10 h-10 rounded-lg border border-cyan-400/20 bg-cyan-500/5" />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
           {/* Scroll cue */}
-          <div className="flex justify-center pt-8 lg:pt-12">
+          <div className="relative z-10 flex justify-center pt-2 pb-4 lg:pt-4 lg:pb-6">
             <button
               onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
               aria-label="Scroll to next section"
-              className={`flex flex-col items-center gap-1 text-sm font-medium transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 rounded-lg ${theme === 'dark' ? 'text-white/60' : 'text-slate-500'}`}
+              className={`flex flex-col items-center gap-1 text-sm font-medium transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 rounded-lg ${heroVideoBackground ? "text-white/70" : theme === "dark" ? "text-white/60" : "text-slate-500"}`}
             >
               <span>Scroll to explore</span>
               <svg className="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
@@ -534,32 +712,54 @@ export default function App() {
           </div>
         </section>
 
-        {/* SERVICES — Modern mobile: accent block + scale cards */}
+        {/* SERVICES — client-focused SaaS cards */}
         <section id="services" className="py-14 sm:py-20 lg:py-28">
-          {/* Section header — mobile: card with left accent; desktop: clean */}
-          <div className={`mb-8 sm:mb-16 animate-fade-in-up rounded-2xl sm:rounded-none sm:bg-transparent p-5 sm:p-0 sm:border-0 border-l-4 sm:border-l-0 border-cyan-500 ${theme === 'dark' ? 'bg-white/[0.04] sm:bg-transparent border-cyan-500/40' : 'bg-cyan-50/80 sm:bg-transparent border-cyan-500'}`}>
-            <span className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-3 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 sm:hidden" aria-hidden />
-              What We Do
-            </span>
-            <h2 className={`text-xl sm:text-3xl lg:text-5xl font-bold mb-3 sm:mb-4 tracking-tight max-w-2xl leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
-              What we offer
+          <div className="text-center mb-10 sm:mb-14 animate-fade-in-up">
+            <h2 className={`text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
+              What I Offer
             </h2>
-            <p className={`text-[15px] sm:text-lg max-w-2xl leading-relaxed ${theme === 'dark' ? 'text-white/75' : 'text-slate-600'}`}>
-              Focused services for startups and small businesses—web apps, APIs, cloud, and launch support.
+            <p className={`mt-3 text-[15px] sm:text-lg max-w-2xl mx-auto leading-relaxed ${theme === 'dark' ? 'text-white/70' : 'text-slate-600'}`}>
+              I help businesses build fast, modern, and scalable websites.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-            {services.map((s, index) => (
-              <div key={s.id} className={`group relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-8 overflow-hidden animate-fade-in-up card-lift ${theme === 'dark' ? 'bg-white/[0.05] border border-cyan-500/15 backdrop-blur-sm shadow-lg shadow-black/10' : 'bg-white border border-slate-200/80 shadow-lg shadow-slate-200/50'}`} style={{ animationDelay: `${index * 0.08}s` }}>
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-cyan-400/0 group-hover:from-cyan-500/5 group-hover:to-cyan-400/5 transition-all duration-500" />
-                <div className="relative z-10 text-center">
-                  <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-5 text-2xl shadow-lg group-hover:scale-105 transition-transform duration-300 ${theme === 'dark' ? 'bg-gradient-to-br from-cyan-500 to-cyan-400 ring-2 ring-cyan-400/20' : 'bg-gradient-to-br from-cyan-500 to-cyan-600'}`}>{s.icon}</div>
-                  <h3 className={`text-lg sm:text-xl font-bold mb-2 sm:mb-3 ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{s.title}</h3>
-                  <p className={`text-[13px] sm:text-sm leading-relaxed ${theme === 'dark' ? 'text-white/65' : 'text-slate-600'}`}>{s.desc}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
+            {offeredServices.map((service, index) => (
+              <article
+                key={service.id}
+                className={`group relative rounded-2xl p-6 sm:p-7 overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 animate-fade-in-up ${
+                  theme === "dark"
+                    ? "bg-[#0f1319]/80 border border-cyan-400/20 shadow-[0_10px_35px_rgba(0,0,0,0.35)] hover:border-cyan-300/45 hover:shadow-[0_0_28px_rgba(34,211,238,0.22)]"
+                    : "bg-white border border-slate-200/80 shadow-lg hover:border-cyan-300/60 hover:shadow-xl"
+                }`}
+                style={{ animationDelay: `${index * 0.06}s` }}
+              >
+                <div className={`absolute inset-0 transition-opacity duration-300 opacity-0 group-hover:opacity-100 ${theme === "dark" ? "bg-gradient-to-br from-cyan-500/10 via-transparent to-cyan-400/5" : "bg-gradient-to-br from-cyan-50/70 to-transparent"}`} />
+                <div className="relative z-10">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105 ${theme === "dark" ? "bg-cyan-500/15 text-cyan-300 border border-cyan-300/25" : "bg-cyan-100 text-cyan-700 border border-cyan-200"}`}>
+                    {service.icon}
+                  </div>
+                  <h3 className={`text-lg sm:text-xl font-semibold mb-2 ${theme === "dark" ? "text-white" : "text-slate-800"}`}>
+                    {service.title}
+                  </h3>
+                  <p className={`text-sm leading-relaxed max-w-[34ch] ${theme === "dark" ? "text-white/70" : "text-slate-600"}`}>
+                    {service.desc}
+                  </p>
                 </div>
-              </div>
+              </article>
             ))}
+          </div>
+
+          <div className="mt-8 sm:mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#080a0c] font-semibold transition-all duration-300 hover:-translate-y-0.5 shadow-lg shadow-cyan-500/25 hover:shadow-xl hover:shadow-cyan-500/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0c]"
+            >
+              Get Started
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
           </div>
         </section>
 
